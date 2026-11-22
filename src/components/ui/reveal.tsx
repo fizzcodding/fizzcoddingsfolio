@@ -17,24 +17,20 @@ export interface PageLoaderProps {
   onComplete: () => void;
 }
 
+const BLANK_WHITE_MS = 250;
+
 const TERMINAL_LINES = [
-  { text: "> Initializing workspace...", start: 500, end: 1500 },
-  { text: "> Loading assets and dependencies...", start: 2000, end: 3000 },
-  { text: "> Connecting to the good stuff...", start: 3500, end: 4500 },
-  { text: "> Almost there, hang tight...", start: 5000, end: 5500 },
+  { text: "> Initializing workspace...", start: 250, end: 350 },
+  { text: "> Loading assets and dependencies...", start: 350, end: 500 },
+  { text: "> Connecting to the good stuff...", start: 750, end: 1000 },
+  { text: "> Almost there, hang tight...", start: 1250, end: 1500 },
 ];
 
-const WELCOME_LINE = { text: "> welcome.", start: 6000, end: 6600 };
-const PROMPT_DROP_MS = 6700;
-const FADE_OUT_MS = 7500;
-const DONE_MS = 8000;
+const WELCOME_LINE = { text: "> welcome.", start: 1750, end: 2000 };
+const PROMPT_DROP_MS = 3350;
+const FADE_OUT_MS = 3750;
+const DONE_MS = 4000;
 
-/**
- * Full-screen minimalist dark terminal preloader matching the exact timed sequence:
- * 0.0-0.5s blank white -> switches to #0a0a0a -> 4 typed progress lines ->
- * "> welcome." with cursor -> drops cursor to empty "> " prompt -> fades out at 7.5-8.0s.
- * Skipped immediately when prefers-reduced-motion is enabled.
- */
 export function PageLoader({ onComplete }: PageLoaderProps) {
   const reduced = usePrefersReducedMotionSync();
   const [mounted, setMounted] = useState(!reduced);
@@ -73,7 +69,7 @@ export function PageLoader({ onComplete }: PageLoaderProps) {
 
   if (reduced || !mounted) return null;
 
-  const isBlankWhite = elapsed < 500;
+  const isBlankWhite = elapsed < BLANK_WHITE_MS;
   const fadingOut = elapsed >= FADE_OUT_MS;
   const fadeAlpha = fadingOut
     ? Math.max(0, 1 - (elapsed - FADE_OUT_MS) / (DONE_MS - FADE_OUT_MS))
@@ -94,7 +90,7 @@ export function PageLoader({ onComplete }: PageLoaderProps) {
         style={{
           backgroundColor: isBlankWhite ? "#ffffff" : "#0a0a0a",
           opacity: fadeAlpha,
-          transition: "background-color 120ms linear",
+          transition: "background-color 60ms linear",
         }}
         className="fixed inset-0 z-[100] flex items-center justify-center select-none"
       >
