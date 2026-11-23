@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useSpring, useTransform, useMotionValueEvent } from "framer-motion";
+import { useScroll, useSpring, useMotionValueEvent } from "framer-motion";
 import { EncryptedText } from "@/components/unlumen-ui/primitives/encrypted-text";
 import { ScrambleText } from "@/components/unlumen-ui/primitives/scramble-text";
 import Text3DFlip from "@/components/ui/text-3d-flip";
@@ -188,7 +188,7 @@ function MechanicalHeroLogo({
       data-cursor="Glide to reveal solid form"
       onPointerMove={handlePointerMove}
       onPointerLeave={() => onHoverFill(null)}
-      className="group relative flex aspect-square w-full max-w-[440px] items-center justify-center select-none lg:max-w-[500px]"
+      className="group relative flex aspect-square w-full max-w-[260px] items-center justify-center select-none sm:max-w-[340px] md:max-w-[390px] lg:max-w-[430px] xl:max-w-[490px]"
     >
       <div
         aria-hidden="true"
@@ -459,13 +459,6 @@ export function DennyHeroSection({
     offset: ["start start", "end start"],
   });
 
-  // The two statements start oversized and settle back to the normal scale as the hero leaves.
-  const headlineScale = useSpring(
-    useTransform(scrollYProgress, [0, 0.38], [1.16, 0.9]),
-    { stiffness: 90, damping: 22, mass: 0.6 },
-  );
-
-  // Smooth spring-interpolated continuous fill progress (no discrete clicking steps)
   const targetSpring = useSpring(0.42, {
     stiffness: 68,
     damping: 26,
@@ -513,11 +506,9 @@ export function DennyHeroSection({
         />
       </div>
 
-      {/* Edge-to-edge full-viewport Hero stage (no outer section padding, no dock visible here) */}
-      <div className="relative z-10 flex min-h-[100svh] w-full flex-col justify-between px-6 py-6 sm:px-10 sm:py-8">
-        {/* Top Row: Encrypted "Faiyaz Bin Iqbal // Dhaka" + Scramble Role */}
+      <div className="relative z-10 flex min-h-[100svh] w-full flex-col justify-between gap-6 px-5 py-5 sm:px-8 sm:py-7 lg:px-10 lg:py-8">
         <Reveal ready={heroReady} delay={0.02} y={14}>
-          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
             <div className="font-mono text-xs tracking-wide text-neutral-400">
               <EncryptedText
                 text="Faiyaz Bin Iqbal // Dhaka"
@@ -528,7 +519,7 @@ export function DennyHeroSection({
               />
             </div>
 
-            <div className="font-mono text-xs text-neutral-400">
+            <div className="font-mono text-xs text-neutral-400 break-words">
               <span className="mr-2 text-neutral-600">Role /</span>
               <ScrambleText
                 key={roleIdx}
@@ -541,17 +532,14 @@ export function DennyHeroSection({
           </div>
         </Reveal>
 
-        {/* Center Main Stage: Central Mechanical FZ Mark + Elevated Right-Side "I build it." (different vertical level from bottom-left "I design it.") */}
-        <div className="relative my-auto grid grid-cols-1 items-center gap-6 py-4 lg:grid-cols-12">
-          {/* Left spacer balancing the elevated right headline */}
+        <div className="relative my-auto grid grid-cols-1 items-center gap-6 py-2 lg:grid-cols-12 lg:py-4">
           <div className="hidden lg:col-span-3 lg:block" />
 
-          {/* Center Focal Point: Exact FZ Monogram with Smooth Continuous Fill */}
           <Reveal
             ready={heroReady}
             delay={0.14}
             y={14}
-            className="lg:col-span-6 flex flex-col items-center justify-center"
+            className="order-2 lg:order-none lg:col-span-6 flex flex-col items-center justify-center"
           >
             <MechanicalHeroLogo
               ready={heroReady}
@@ -560,55 +548,46 @@ export function DennyHeroSection({
             />
           </Reveal>
 
-          {/* Upper-Right Elevated Level: "I build it." — Big, NO paragraph */}
           <Reveal
             ready={heroReady}
             delay={0.22}
-            className="lg:col-span-3 flex flex-col items-end text-right lg:-mt-40"
+            className="order-1 relative z-10 flex flex-col items-end text-right lg:order-none lg:col-span-3 lg:-mt-40"
           >
-            <span className="mb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-500">
+            <span className="mb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-500 whitespace-nowrap">
               02 · Firmware &amp; Code
             </span>
-            <motion.h2
-              style={{ scale: headlineScale, transformOrigin: "right top" }}
-              className="whitespace-nowrap font-display text-6xl font-bold tracking-[-0.04em] text-white sm:text-7xl xl:text-[86px]"
-            >
+            <h2 className="whitespace-nowrap font-display text-[clamp(2.75rem,11.5vw,5.25rem)] font-bold leading-[0.94] tracking-[-0.04em] text-white lg:text-[clamp(3.75rem,6.4vw,6.25rem)]">
               <Text3DFlip
+                className="flex-nowrap whitespace-nowrap"
                 textClassName="text-white"
                 flipTextClassName="text-neutral-400"
               >
                 I build it.
               </Text3DFlip>
-            </motion.h2>
+            </h2>
           </Reveal>
         </div>
 
-        {/* Bottom Row: Left Bottom Corner "I design it." (replaces Angle Progression) + Right Achievement & Sensor Stats */}
         <Reveal ready={heroReady} delay={0.3}>
-          <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
-            {/* Bottom-Left Corner: "I design it." — Big, NO paragraph, lower level than "I build it." */}
-            <div className="flex flex-col items-start">
-              <span className="mb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-500">
+          <div className="flex flex-col items-start justify-between gap-6 sm:gap-8 lg:flex-row lg:items-end">
+            <div className="flex shrink-0 flex-col items-start">
+              <span className="mb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-500 whitespace-nowrap">
                 01 · CAD &amp; Architecture
               </span>
-              <motion.h1
-                style={{ scale: headlineScale, transformOrigin: "left bottom" }}
-                className="whitespace-nowrap font-display text-6xl font-bold tracking-[-0.04em] text-white sm:text-7xl xl:text-[86px]"
-              >
+              <h1 className="whitespace-nowrap font-display text-[clamp(2.75rem,11.5vw,5.25rem)] font-bold leading-[0.94] tracking-[-0.04em] text-white lg:text-[clamp(3.75rem,6.4vw,6.25rem)]">
                 <Text3DFlip
+                  className="flex-nowrap whitespace-nowrap"
                   textClassName="text-white"
                   flipTextClassName="text-neutral-400"
                 >
                   I design it.
                 </Text3DFlip>
-              </motion.h1>
+              </h1>
             </div>
 
-            {/* Bottom-Right Stats */}
-            <div className="grid grid-cols-2 gap-x-8 gap-y-5 font-mono sm:grid-cols-4">
-              
+            <div className="grid w-full grid-cols-3 gap-x-4 gap-y-4 font-mono sm:gap-x-8 lg:w-auto">
               <div>
-                <div className="font-condensed text-3xl font-bold text-white tabular-nums sm:text-4xl">
+                <div className="font-condensed text-2xl font-bold text-white tabular-nums sm:text-4xl">
                   16+
                 </div>
                 <div className="mt-1 text-[10px] uppercase tracking-wider text-neutral-500">
@@ -616,7 +595,7 @@ export function DennyHeroSection({
                 </div>
               </div>
               <div>
-                <div className="font-condensed text-3xl font-bold text-white tabular-nums sm:text-4xl">
+                <div className="font-condensed text-2xl font-bold text-white tabular-nums sm:text-4xl">
                   30+
                 </div>
                 <div className="mt-1 text-[10px] uppercase tracking-wider text-neutral-500">
@@ -624,7 +603,7 @@ export function DennyHeroSection({
                 </div>
               </div>
               <div>
-                <div className="font-condensed text-3xl font-bold text-white tabular-nums sm:text-4xl">
+                <div className="font-condensed text-2xl font-bold text-white tabular-nums sm:text-4xl">
                   5
                 </div>
                 <div className="mt-1 text-[10px] uppercase tracking-wider text-neutral-500">
@@ -656,14 +635,14 @@ export function MarkConstructionSection() {
   return (
     <section
       id="construction"
-      className="section-dark relative overflow-hidden py-24 sm:py-32"
+      className="section-dark relative overflow-hidden py-16 sm:py-24 lg:py-32"
     >
       <div
         aria-hidden="true"
         className="vignette-grid-dark pointer-events-none absolute inset-0"
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-10">
+      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="mb-14 grid grid-cols-1 gap-8 md:grid-cols-3">
           <Reveal delay={0}>
             <div className="font-mono text-xs text-neutral-500">01 / Geometry</div>
@@ -701,10 +680,11 @@ export function MarkConstructionSection() {
           <div
             ref={stageRef}
             onPointerMove={handleMove}
+            onPointerDown={handleMove}
             data-cursor="Scrub blueprint vs production"
-            className="relative h-[440px] w-full overflow-hidden rounded-3xl bg-[#0d0d10] select-none sm:h-[520px]"
+            className="relative h-[320px] w-full touch-pan-y overflow-hidden rounded-3xl bg-[#0d0d10] select-none sm:h-[440px] md:h-[520px]"
           >
-            <div className="absolute inset-0 flex items-center justify-between p-8 sm:p-14">
+            <div className="absolute inset-0 flex items-center justify-between p-4 sm:p-8 md:p-14">
               <div className="hidden max-w-xs space-y-4 font-mono text-xs text-neutral-400 md:block">
                 <div className="text-white font-semibold">
                   [WIREFRAME // CONSTRUCTION]
@@ -734,7 +714,7 @@ export function MarkConstructionSection() {
               style={{
                 clipPath: `polygon(${split - 14}% 0%, 100% 0%, 100% 100%, ${split + 14}% 100%)`,
               }}
-              className="absolute inset-0 flex items-center justify-between bg-[#f5f5f3] p-8 text-neutral-950 sm:p-14"
+              className="absolute inset-0 flex items-center justify-between bg-[#f5f5f3] p-4 text-neutral-950 sm:p-8 md:p-14"
             >
               <div className="hidden max-w-xs space-y-4 font-mono text-xs text-neutral-600 md:block">
                 <div className="text-neutral-950 font-semibold">
@@ -772,12 +752,12 @@ export function MarkConstructionSection() {
               className="pointer-events-none absolute -top-20 bottom-[-80px] w-[2px] bg-neutral-400 shadow-[0_0_20px_rgba(255,255,255,0.6)]"
             />
 
-            <div className="pointer-events-none absolute bottom-4 left-6 right-6 flex items-center justify-between font-mono text-[11px]">
-              <span className="rounded-full bg-black/70 px-3 py-1 text-neutral-300 backdrop-blur-md">
-                ← Blueprint Wireframe ({Math.round(split)}%)
+            <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] sm:bottom-4 sm:left-6 sm:right-6 sm:text-[11px]">
+              <span className="rounded-full bg-black/70 px-2.5 py-1 text-neutral-300 backdrop-blur-md sm:px-3">
+                ← Blueprint ({Math.round(split)}%)
               </span>
-              <span className="rounded-full bg-neutral-900/90 px-3 py-1 text-white backdrop-blur-md">
-                Production Solid ({Math.round(100 - split)}%) →
+              <span className="rounded-full bg-neutral-900/90 px-2.5 py-1 text-white backdrop-blur-md sm:px-3">
+                Solid ({Math.round(100 - split)}%) →
               </span>
             </div>
           </div>

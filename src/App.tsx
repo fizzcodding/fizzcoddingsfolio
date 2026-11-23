@@ -217,17 +217,16 @@ function PortfolioContent() {
           {/* 03 (DARK) — MARK CONSTRUCTION & 23.6° BLUEPRINT SCRUBBER */}
           <MarkConstructionSection />
 
-          {/* 04 (LIGHT) — ABOUT & PROFILE CARD (Between-space dock removed) */}
           <section
             id="about"
-            className="section-light relative overflow-hidden py-24 sm:py-32"
+            className="section-light relative overflow-hidden py-16 sm:py-24 lg:py-32"
           >
             <div
               aria-hidden="true"
               className="vignette-grid-light pointer-events-none absolute inset-0"
             />
 
-            <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-10">
+            <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
               <Reveal>
                 <div className="mb-8 font-mono text-xs uppercase tracking-[0.18em] text-neutral-500">
                   About &amp; Methodology
@@ -341,15 +340,14 @@ function PortfolioContent() {
                   </p>
                 </Reveal>
 
-                {/* Replacement Profile Card */}
                 <Reveal
                   delay={0.16}
-                  className="lg:col-span-5 flex flex-col justify-between rounded-3xl bg-white p-8 shadow-[0_14px_45px_rgba(0,0,0,0.04)] sm:p-10"
+                  className="lg:col-span-5 flex flex-col justify-between rounded-3xl bg-white p-6 shadow-[0_14px_45px_rgba(0,0,0,0.04)] sm:p-10"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-4">
                       <div>
-                        <h3 className="font-display text-3xl font-bold tracking-tight text-neutral-950">
+                        <h3 className="font-display text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl">
                           Faiyaz Bin Iqbal
                         </h3>
                       </div>
@@ -408,7 +406,7 @@ function PortfolioContent() {
               paperInk="#e4e4e7"
               pinAccent="#d4d4d8"
               seed={15}
-              height="clamp(680px, 85svh, 820px)"
+              height="clamp(620px, 85svh, 820px)"
               email="faiyaz.is.a.dev@gmail.com"
               newsletter={{
                 label: "hardware notes & engineering dispatches",
@@ -502,7 +500,7 @@ function PortfolioContent() {
               radius={88}
               crop={0.18}
               grain={0.4}
-              height="460px"
+              height="clamp(460px, 60svh, 540px)"
               className="pb-16"
             />
           </Reveal>

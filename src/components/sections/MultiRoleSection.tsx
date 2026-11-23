@@ -255,14 +255,14 @@ export function MultiRoleSection() {
   return (
     <section
       id="disciplines"
-      className="section-dark relative overflow-hidden py-24 sm:py-32"
+      className="section-dark relative overflow-hidden py-16 sm:py-24 lg:py-32"
     >
       <div
         aria-hidden="true"
         className="vignette-grid-dark pointer-events-none absolute inset-0"
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-10">
+      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <Reveal>
           <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
@@ -305,9 +305,9 @@ export function MultiRoleSection() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                className="rounded-2xl bg-[#101012] p-7"
+                className="rounded-2xl bg-[#101012] p-5 sm:p-7"
               >
-                <div className="flex items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white font-mono text-sm font-bold uppercase text-black">
                     {activeRole.key}
                   </span>
@@ -321,7 +321,7 @@ export function MultiRoleSection() {
                 </h3>
 
                 <p className="mt-2 font-mono text-sm text-neutral-300">
-                  — {activeRole.detail}
+                  {activeRole.detail}
                 </p>
               </motion.div>
             </AnimatePresence>
@@ -330,9 +330,9 @@ export function MultiRoleSection() {
           <Reveal delay={0.16} className="lg:col-span-5">
             <div
               data-cursor="Interactive sketch"
-              className="flex flex-col justify-between rounded-2xl bg-[#101012] p-6"
+              className="flex flex-col justify-between rounded-2xl bg-[#101012] p-5 sm:p-6"
             >
-              <div className="flex items-center justify-between font-mono text-xs text-neutral-400">
+              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-neutral-400">
                 <span className="uppercase text-white">
                   {activeRole.key.toUpperCase()} · {activeRole.title}
                 </span>

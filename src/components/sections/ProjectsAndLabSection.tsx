@@ -494,14 +494,14 @@ export function FlagshipAndArchiveSection() {
       {/* ================================================================= */}
       <section
         id="projects"
-        className="section-light relative overflow-hidden py-24 sm:py-32"
+        className="section-light relative overflow-hidden py-16 sm:py-24 lg:py-32"
       >
         <div
           aria-hidden="true"
           className="vignette-grid-light pointer-events-none absolute inset-0"
         />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-10">
+        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <Reveal>
             <div className="mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
@@ -544,17 +544,17 @@ export function FlagshipAndArchiveSection() {
                       isActive ? "pl-3" : "opacity-65 hover:opacity-100"
                     }`}
                   >
-                    <div className="flex items-baseline justify-between gap-4">
-                      <div className="flex items-baseline gap-5">
-                        <span className="font-condensed text-lg font-bold tabular-nums text-neutral-400 group-hover:text-neutral-950">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <div className="flex min-w-0 items-baseline gap-3 sm:gap-5">
+                        <span className="font-condensed text-base font-bold tabular-nums text-neutral-400 group-hover:text-neutral-950 sm:text-lg">
                           {proj.num}
                         </span>
-                        <h3 className="font-display text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl">
+                        <h3 className="truncate font-display text-xl font-bold tracking-tight text-neutral-950 sm:text-3xl">
                           {proj.title}
                         </h3>
                       </div>
 
-                      <div className="flex items-center gap-3">
+                      <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
                         <span className="hidden font-mono text-xs text-neutral-500 sm:inline text-right">
                           {proj.category}
                         </span>
@@ -570,7 +570,7 @@ export function FlagshipAndArchiveSection() {
                         />
                       </div>
                     </div>
-                    <p className="mt-2 pl-10 text-sm text-neutral-600">
+                    <p className="mt-2 pl-7 text-sm text-neutral-600 sm:pl-10">
                       {proj.brief}
                     </p>
                   </div>
@@ -588,7 +588,7 @@ export function FlagshipAndArchiveSection() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
                     transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                    className="flex h-full w-full flex-col justify-between overflow-hidden rounded-3xl bg-white p-7 shadow-[0_16px_50px_rgba(0,0,0,0.05)] sm:p-8"
+                    className="flex h-full w-full flex-col justify-between overflow-hidden rounded-3xl bg-white p-5 shadow-[0_16px_50px_rgba(0,0,0,0.05)] sm:p-8"
                   >
                     <div>
                       <div className="flex items-center justify-between font-mono text-xs text-neutral-400">
@@ -596,7 +596,7 @@ export function FlagshipAndArchiveSection() {
                         <span>{activeProject.year}</span>
                       </div>
 
-                      <h3 className="mt-3 font-display text-3xl font-bold tracking-tight text-neutral-950">
+                      <h3 className="mt-3 font-display text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl">
                         {activeProject.title}
                       </h3>
                       <p className="mt-1 font-mono text-xs text-neutral-500">
@@ -681,10 +681,7 @@ export function FlagshipAndArchiveSection() {
             </Reveal>
           </div>
 
-          {/* =============================================================== */}
-          {/* LIFESPHERE SECTION (#lifesphere) — BORDERLESS & PURE ASCII      */}
-          {/* =============================================================== */}
-          <div id="lifesphere" className="mt-28 pt-16">
+          <div id="lifesphere" className="mt-20 pt-10 sm:mt-28 sm:pt-16">
             {/* Top Split: Left Editorial Copy  |  Right Pure Floating Interactive ASCII Art */}
             <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
               <Reveal className="lg:col-span-6 flex flex-col items-start">
@@ -727,9 +724,8 @@ export function FlagshipAndArchiveSection() {
                 </div>
               </Reveal>
 
-              {/* Pure Floating Monochrome Interactive ASCII Art — NO Box, NO Controls, NO Readout Chrome */}
               <Reveal delay={0.12} className="lg:col-span-6">
-                <div className="relative flex min-h-[380px] w-full items-center justify-center sm:min-h-[440px]">
+                <div className="relative flex min-h-[260px] w-full items-center justify-center sm:min-h-[380px] lg:min-h-[440px]">
                   <AsciiArt
                     src="/assets/LifeSphere2.png"
                     resolution={68}
@@ -738,30 +734,29 @@ export function FlagshipAndArchiveSection() {
                     animationStyle="fade"
                     animationDuration={1.4}
                     animateOnView
-                    className="h-[380px] w-full sm:h-[440px]"
+                    className="h-[260px] w-full sm:h-[380px] lg:h-[440px]"
                   />
                 </div>
               </Reveal>
             </div>
 
-            {/* Five Borderless Tonal Subsystem Cards (NO borders, NO ACTIVE status dots) */}
-            <div className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div className="mt-10 grid grid-cols-1 gap-5 sm:mt-14 md:grid-cols-2">
               {LIFESPHERE_SUBSYSTEMS.map((sys, idx) => (
                 <Reveal
                   key={sys.code}
                   delay={idx * 0.08}
                   className={sys.fullWidth ? "md:col-span-2" : ""}
                 >
-                  <div className="flex h-full flex-col justify-between rounded-3xl bg-white p-7 shadow-[0_14px_45px_rgba(0,0,0,0.04)] sm:p-8">
+                  <div className="flex h-full flex-col justify-between rounded-3xl bg-white p-5 shadow-[0_14px_45px_rgba(0,0,0,0.04)] sm:p-8">
                     <div>
-                      <div className="flex items-start justify-between gap-4">
-                        <div>
+                      <div className="flex items-start justify-between gap-3 sm:gap-4">
+                        <div className="min-w-0">
                           <div className="font-mono text-[11px] font-semibold tracking-[0.16em] text-neutral-400">
                             {sys.code}
                           </div>
 
                           <div className="mt-3">
-                            <h5 className="font-display text-2xl font-bold tracking-tight text-neutral-950">
+                            <h5 className="font-display text-xl font-bold tracking-tight text-neutral-950 sm:text-2xl">
                               {sys.name}
                             </h5>
                             <p className="mt-1 font-mono text-xs text-neutral-500">
@@ -770,7 +765,7 @@ export function FlagshipAndArchiveSection() {
                           </div>
                         </div>
 
-                        <div className="-mr-2 -mt-3 h-24 w-28 shrink-0 opacity-90">
+                        <div className="-mr-2 -mt-2 h-20 w-24 shrink-0 opacity-90 sm:-mt-3 sm:h-24 sm:w-28">
                           <SubsystemFigure kind={sys.figure} />
                         </div>
                       </div>
@@ -823,14 +818,14 @@ export function FalschenLeadershipSection() {
   return (
     <section
       id="falschen"
-      className="section-light relative overflow-hidden py-24 sm:py-32"
+      className="section-light relative overflow-hidden py-16 sm:py-24 lg:py-32"
     >
       <div
         aria-hidden="true"
         className="vignette-grid-light pointer-events-none absolute inset-0"
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-10">
+      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <Reveal>
           <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
@@ -861,10 +856,9 @@ export function FalschenLeadershipSection() {
         </Reveal>
 
         <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
-          {/* Left 5 cols: Collective Insignia */}
           <Reveal delay={0.08} className="lg:col-span-5 flex">
-            <div className="flex w-full flex-col justify-between rounded-3xl bg-white p-8 shadow-[0_14px_45px_rgba(0,0,0,0.04)] sm:p-10">
-              <div className="flex items-center justify-between font-mono text-xs text-neutral-400">
+            <div className="flex w-full flex-col justify-between rounded-3xl bg-white p-6 shadow-[0_14px_45px_rgba(0,0,0,0.04)] sm:p-10">
+              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-neutral-400">
                 <span>FALSCHEN / RESOR</span>
                 <span>FOUNDER &amp; PRESIDENT</span>
               </div>
@@ -877,13 +871,13 @@ export function FalschenLeadershipSection() {
                 />
               </div>
 
-              <div className="flex items-center justify-between gap-4 rounded-2xl bg-[#f5f5f3] p-4">
+              <div className="flex flex-col items-center gap-3 rounded-2xl bg-[#f5f5f3] p-4 text-center sm:flex-row sm:justify-between sm:text-right">
                 <img
                   src="/assets/falschen-nobg.png"
                   alt="FALSCHEN transparent crest"
                   className="h-12 w-auto object-contain grayscale contrast-125"
                 />
-                <div className="text-right font-mono text-xs text-neutral-600">
+                <div className="font-mono text-xs text-neutral-600">
                   <div className="font-semibold text-neutral-950">
                     Research &amp; Engineering Society
                   </div>
@@ -893,9 +887,8 @@ export function FalschenLeadershipSection() {
             </div>
           </Reveal>
 
-          {/* Right 7 cols: Four Humanized Divisions + Custom Hairline Icon for Research */}
           <Reveal delay={0.16} className="lg:col-span-7 flex flex-col justify-between gap-6">
-            <div className="rounded-3xl bg-white p-8 shadow-[0_14px_45px_rgba(0,0,0,0.04)] sm:p-10">
+            <div className="rounded-3xl bg-white p-6 shadow-[0_14px_45px_rgba(0,0,0,0.04)] sm:p-10">
               <h3 className="font-display text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl">
                 Training students from scratch,{" "}
                 <Highlighter action="underline" color="#0a0a0b">
@@ -1004,16 +997,15 @@ export function EngineeringLabSection() {
   return (
     <section
       id="engineering"
-      className="section-dark relative overflow-hidden py-24 sm:py-32"
+      className="section-dark relative overflow-hidden py-16 sm:py-24 lg:py-32"
     >
       <div
         aria-hidden="true"
         className="vignette-grid-dark pointer-events-none absolute inset-0"
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-10">
-        {/* Capabilities Matrix */}
-        <div className="mb-24">
+      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div className="mb-16 sm:mb-24">
           <Reveal>
             <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
               <div>
@@ -1031,18 +1023,17 @@ export function EngineeringLabSection() {
                 </h2>
               </div>
 
-              <div className="flex items-center gap-4 rounded-2xl bg-[#101012] px-4 py-2">
+              <div className="flex self-start items-center gap-2 rounded-2xl bg-[#101012] px-3 py-2 sm:gap-4 sm:px-4 lg:self-auto">
                 <DotClusterPillar activeIdx={hoveredCap} seed={1} />
                 <DotClusterPillar activeIdx={hoveredCap} seed={2} />
               </div>
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-            {/* Column 1: PHYSICAL & DESIGN */}
+          <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2">
             <Reveal delay={0.08}>
-              <div className="rounded-3xl bg-[#101012] p-8">
-                <div className="mb-6 flex items-center justify-between font-mono text-xs text-neutral-400">
+              <div className="rounded-3xl bg-[#101012] p-6 sm:p-8">
+                <div className="mb-6 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-neutral-400">
                   <span>01 // PHYSICAL &amp; DESIGN</span>
                   <span>CAD · PCB · OPTICS</span>
                 </div>
@@ -1065,10 +1056,9 @@ export function EngineeringLabSection() {
               </div>
             </Reveal>
 
-            {/* Column 2: PRODUCTION & CODE */}
             <Reveal delay={0.16}>
-              <div className="rounded-3xl bg-[#101012] p-8">
-                <div className="mb-6 flex items-center justify-between font-mono text-xs text-neutral-400">
+              <div className="rounded-3xl bg-[#101012] p-6 sm:p-8">
+                <div className="mb-6 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-neutral-400">
                   <span>02 // PRODUCTION &amp; CODE</span>
                   <span>FIRMWARE · AI · WEB</span>
                 </div>
@@ -1120,13 +1110,12 @@ export function EngineeringLabSection() {
                 ))}
               </Marquee>
 
-              <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#070708] to-transparent" />
-              <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[#070708] to-transparent" />
+              <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[#070708] to-transparent sm:w-24" />
+              <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#070708] to-transparent sm:w-24" />
             </div>
 
-            {/* Distinct Contrast Ribbon Marquee for Mechanical Engineering & Design / Visual Graphics */}
             <div className="relative overflow-hidden rounded-2xl bg-[#101012] py-4">
-              <div className="mb-2.5 px-6 font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-400">
+              <div className="mb-2.5 px-4 font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-400 sm:px-6">
                 Mechanics · CAD · Graphics &amp; Visual Design
               </div>
               <Marquee reverse className="[--duration:34s] [--gap:0.75rem]">
@@ -1134,8 +1123,8 @@ export function EngineeringLabSection() {
                   <StackPill key={item.name} item={item} inverted />
                 ))}
               </Marquee>
-              <div className="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-[#101012] to-transparent" />
-              <div className="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-[#101012] to-transparent" />
+              <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[#101012] to-transparent sm:w-20" />
+              <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#101012] to-transparent sm:w-20" />
             </div>
           </div>
         </Reveal>

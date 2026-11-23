@@ -206,9 +206,9 @@ export function Keyboard({
   return (
     <div ref={wrapRef} className={cn("w-full select-none", className)}>
       {showPreview && (
-        <div className="mb-4 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="flex h-8 min-w-[240px] items-center rounded-lg bg-white/[0.06] px-3.5 font-mono text-xs text-neutral-200">
+        <div className="mb-4 flex items-center justify-between gap-2.5 sm:gap-3">
+          <div className="flex min-w-0 flex-1 items-center gap-3">
+            <div className="flex h-8 w-full min-w-0 items-center rounded-lg bg-white/[0.06] px-3 font-mono text-xs text-neutral-200 sm:px-3.5">
               <AnimatePresence mode="wait">
                 <motion.span
                   key={lastPreview ?? activeRoleKey ?? "idle"}
@@ -226,7 +226,7 @@ export function Keyboard({
           <button
             type="button"
             onClick={() => setSoundOn((s) => !s)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-white/[0.06] px-3 py-1.5 font-mono text-[11px] text-neutral-400 transition-colors hover:bg-white hover:text-black"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-white/[0.06] px-2.5 py-1.5 font-mono text-[11px] text-neutral-400 transition-colors hover:bg-white hover:text-black sm:px-3"
           >
             {soundOn ? <Volume2 className="h-3.5 w-3.5 text-white" /> : <VolumeX className="h-3.5 w-3.5" />}
             {soundOn ? "Sound On" : "Muted"}
@@ -234,12 +234,11 @@ export function Keyboard({
         </div>
       )}
 
-      {/* Clean Monochrome Aluminum Chassis — Zero colored highlights */}
       <div
         data-cursor="Press A – Z"
-        className="overflow-x-auto rounded-2xl bg-[#111113] p-3.5 shadow-[0_24px_60px_rgba(0,0,0,0.6)] sm:p-5"
+        className="overflow-x-auto rounded-2xl bg-[#111113] p-2.5 shadow-[0_24px_60px_rgba(0,0,0,0.6)] sm:p-5"
       >
-        <div className="min-w-[580px] space-y-2">
+        <div className="min-w-[520px] space-y-1.5 sm:min-w-[580px] sm:space-y-2">
           {ROWS.map((row, rIdx) => (
             <div key={rIdx} className="flex items-center gap-2">
               {row.map((k, kIdx) => {

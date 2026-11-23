@@ -41,7 +41,7 @@ export default function Text3DFlip({
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       className={cn(
-        "inline-flex flex-wrap cursor-pointer select-none leading-[1.08]",
+        "inline-flex flex-nowrap whitespace-nowrap cursor-pointer select-none leading-[1.08]",
         className
       )}
       style={{ perspective: "800px" }}

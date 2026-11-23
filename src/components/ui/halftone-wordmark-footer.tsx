@@ -124,8 +124,10 @@ const HWF_CSS = `
 }
 .hwf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 720px) {
+  .hwf-root { min-height: 540px; height: auto !important; padding-bottom: 130px; }
   .hwf-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 18px; }
   .hwf-brand { grid-column: 1 / -1; }
+  .hwf-rule { flex-wrap: wrap; gap: 8px; }
 }
 `;
 
