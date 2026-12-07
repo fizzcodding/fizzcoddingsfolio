@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useScroll, useSpring, useMotionValueEvent } from "framer-motion";
 import { EncryptedText } from "@/components/unlumen-ui/primitives/encrypted-text";
-import { ScrambleText } from "@/components/unlumen-ui/primitives/scramble-text";
-import Text3DFlip from "@/components/ui/text-3d-flip";
+import { ModularType } from "@/components/ui/modular-type";
+import { TopographicField } from "@/components/ui/topographic-field";
 import FoldText from "@/components/ui/FoldText";
 import { Reveal, usePrefersReducedMotionSync } from "@/components/ui/reveal";
 import {
@@ -11,6 +11,22 @@ import {
   FZ_F_LOOP_D,
   FZ_Z_LOOP_D,
 } from "@/lib/fz-svg-data";
+
+const DESIGN_PHRASES = [
+  "I design it.",
+  "I model it.",
+  "I draft it.",
+  "I sketch it.",
+  "I shape it.",
+];
+
+const BUILD_PHRASES = [
+  "I build it.",
+  "I engineer it.",
+  "I wire it.",
+  "I ship it.",
+  "I forge it.",
+];
 
 const HERO_ROLES = [
   "Robotics Engineer",
@@ -450,6 +466,8 @@ export function DennyHeroSection({
   const internalRef = useRef<HTMLElement>(null);
   const containerRef = sectionRef ?? internalRef;
   const [roleIdx, setRoleIdx] = useState(0);
+  const [designIdx, setDesignIdx] = useState(0);
+  const [buildIdx, setBuildIdx] = useState(0);
   const [hoverTarget, setHoverTarget] = useState<number | null>(null);
   const [scrollBase, setScrollBase] = useState(0.42);
   const [smoothFill, setSmoothFill] = useState(0.42);
@@ -495,6 +513,7 @@ export function DennyHeroSection({
         aria-hidden="true"
         className="vignette-grid-dark pointer-events-none absolute inset-0"
       />
+      <TopographicField variant="dark" seed={3} density={8} />
 
       <div
         aria-hidden="true"
@@ -521,12 +540,13 @@ export function DennyHeroSection({
 
             <div className="font-mono text-xs text-neutral-400 break-words">
               <span className="mr-2 text-neutral-600">Role /</span>
-              <ScrambleText
+              <EncryptedText
                 key={roleIdx}
                 text={HERO_ROLES[roleIdx]}
-                scrambleSpeed={25}
-                className="text-white font-medium"
-                scrambledClassName="text-neutral-500"
+                revealDelayMs={24}
+                flipDelayMs={34}
+                encryptedClassName="text-neutral-500"
+                revealedClassName="text-white font-medium"
               />
             </div>
           </div>
@@ -553,17 +573,17 @@ export function DennyHeroSection({
             delay={0.22}
             className="order-1 relative z-10 flex flex-col items-end text-right lg:order-none lg:col-span-3 lg:-mt-40"
           >
-            <span className="mb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-500 whitespace-nowrap">
-              02 · Firmware &amp; Code
+            <span className="mb-2.5 text-[11px] text-neutral-400">
+              <ModularType variant="label" text="02 · Firmware & Code" align="right" />
             </span>
-            <h2 className="whitespace-nowrap font-display text-[clamp(2.75rem,11.5vw,5.25rem)] font-bold leading-[0.94] tracking-[-0.04em] text-white lg:text-[clamp(3.75rem,6.4vw,6.25rem)]">
-              <Text3DFlip
-                className="flex-nowrap whitespace-nowrap"
-                textClassName="text-white"
-                flipTextClassName="text-neutral-400"
-              >
-                I build it.
-              </Text3DFlip>
+            <h2 className="whitespace-nowrap text-[clamp(1.75rem,6.8vw,3.1rem)] leading-none text-white lg:text-[clamp(2.25rem,3.6vw,3.65rem)]">
+              <ModularType
+                text={BUILD_PHRASES[buildIdx]}
+                align="right"
+                decryptOnChange
+                onHoverEnter={() => setBuildIdx((prev) => (prev + 1) % BUILD_PHRASES.length)}
+                onClick={() => setBuildIdx((prev) => (prev + 1) % BUILD_PHRASES.length)}
+              />
             </h2>
           </Reveal>
         </div>
@@ -571,17 +591,21 @@ export function DennyHeroSection({
         <Reveal ready={heroReady} delay={0.3}>
           <div className="flex flex-col items-start justify-between gap-6 sm:gap-8 lg:flex-row lg:items-end">
             <div className="flex shrink-0 flex-col items-start">
-              <span className="mb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-500 whitespace-nowrap">
-                01 · CAD &amp; Architecture
+              <span className="mb-2.5 text-[11px] text-neutral-400">
+                <ModularType variant="label" text="01 · CAD & Architecture" align="left" />
               </span>
-              <h1 className="whitespace-nowrap font-display text-[clamp(2.75rem,11.5vw,5.25rem)] font-bold leading-[0.94] tracking-[-0.04em] text-white lg:text-[clamp(3.75rem,6.4vw,6.25rem)]">
-                <Text3DFlip
-                  className="flex-nowrap whitespace-nowrap"
-                  textClassName="text-white"
-                  flipTextClassName="text-neutral-400"
-                >
-                  I design it.
-                </Text3DFlip>
+              <h1 className="whitespace-nowrap text-[clamp(1.75rem,6.8vw,3.1rem)] leading-none text-white lg:text-[clamp(2.25rem,3.6vw,3.65rem)]">
+                <ModularType
+                  text={DESIGN_PHRASES[designIdx]}
+                  align="left"
+                  decryptOnChange
+                  onHoverEnter={() =>
+                    setDesignIdx((prev) => (prev + 1) % DESIGN_PHRASES.length)
+                  }
+                  onClick={() =>
+                    setDesignIdx((prev) => (prev + 1) % DESIGN_PHRASES.length)
+                  }
+                />
               </h1>
             </div>
 
@@ -641,12 +665,15 @@ export function MarkConstructionSection() {
         aria-hidden="true"
         className="vignette-grid-dark pointer-events-none absolute inset-0"
       />
+      <TopographicField variant="dark" seed={3} density={8} />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="mb-14 grid grid-cols-1 gap-8 md:grid-cols-3">
           <Reveal delay={0}>
-            <div className="font-mono text-xs text-neutral-500">01 / Geometry</div>
-            <h3 className="mt-2 text-2xl font-bold tracking-tight text-white">
+            <div className="text-[12px] text-neutral-400">
+              <ModularType variant="label" text="01 / Geometry" />
+            </div>
+            <h3 className="mt-2.5 text-2xl font-bold tracking-tight text-white">
               <FoldText text="One angle, eleven points." trigger="scroll" splitBy="word" stagger={0.04} />
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-neutral-400">
@@ -655,8 +682,10 @@ export function MarkConstructionSection() {
             </p>
           </Reveal>
           <Reveal delay={0.08}>
-            <div className="font-mono text-xs text-neutral-500">02 / Execution</div>
-            <h3 className="mt-2 text-2xl font-bold tracking-tight text-white">
+            <div className="text-[12px] text-neutral-400">
+              <ModularType variant="label" text="02 / Execution" />
+            </div>
+            <h3 className="mt-2.5 text-2xl font-bold tracking-tight text-white">
               <FoldText text="Drawn, then built." trigger="scroll" splitBy="word" stagger={0.04} />
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-neutral-400">
@@ -665,8 +694,10 @@ export function MarkConstructionSection() {
             </p>
           </Reveal>
           <Reveal delay={0.16}>
-            <div className="font-mono text-xs text-neutral-500">03 / Unity</div>
-            <h3 className="mt-2 text-2xl font-bold tracking-tight text-white">
+            <div className="text-[12px] text-neutral-400">
+              <ModularType variant="label" text="03 / Unity" />
+            </div>
+            <h3 className="mt-2.5 text-2xl font-bold tracking-tight text-white">
               <FoldText text="One project. Both sides of the line." trigger="scroll" splitBy="word" stagger={0.04} />
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-neutral-400">

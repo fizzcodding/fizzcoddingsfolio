@@ -15,6 +15,8 @@ import {
 } from "@lucasmarkes/hairline/react";
 import FoldText from "@/components/ui/FoldText";
 import { Reveal } from "@/components/ui/reveal";
+import { TopographicField } from "@/components/ui/topographic-field";
+import { ModularType } from "@/components/ui/modular-type";
 
 interface ProjectEntry {
   num: string;
@@ -394,6 +396,92 @@ const MECHANICS_DESIGN_STACK: StackItem[] = [
   { name: "Inkscape", icon: "inkscape" },
 ];
 
+function CustomStackSvg({ name }: { name: string }) {
+  switch (name) {
+    case "MATLAB":
+      return (
+        <svg viewBox="0 0 64 64" aria-hidden="true" className="h-4 w-4 shrink-0 fill-current opacity-90">
+          <path d="M6 42 L20 34 L31 12 L42 6 L58 46 L44 54 L36 39 L24 44 L18 52 Z" />
+        </svg>
+      );
+    case "Servos":
+      return (
+        <svg viewBox="0 0 64 64" aria-hidden="true" className="h-4 w-4 shrink-0 fill-none stroke-current opacity-90" strokeWidth="5">
+          <rect x="10" y="20" width="44" height="34" rx="5" />
+          <rect x="12" y="10" width="40" height="8" rx="4" fill="currentColor" stroke="none" />
+          <circle cx="32" cy="37" r="6" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case "Motors":
+      return (
+        <svg viewBox="0 0 64 64" aria-hidden="true" className="h-4 w-4 shrink-0 fill-none stroke-current opacity-90" strokeWidth="5">
+          <rect x="12" y="16" width="34" height="32" rx="6" />
+          <line x1="18" y1="25" x2="40" y2="25" strokeWidth="4" />
+          <line x1="18" y1="32" x2="40" y2="32" strokeWidth="4" />
+          <line x1="18" y1="39" x2="40" y2="39" strokeWidth="4" />
+          <rect x="46" y="26" width="12" height="12" rx="2" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case "Circuit Prototyping":
+      return (
+        <svg viewBox="0 0 64 64" aria-hidden="true" className="h-4 w-4 shrink-0 fill-none stroke-current opacity-90" strokeWidth="4.5" strokeLinecap="round">
+          <circle cx="14" cy="14" r="5" fill="currentColor" stroke="none" />
+          <circle cx="50" cy="14" r="5" fill="currentColor" stroke="none" />
+          <circle cx="14" cy="50" r="5" fill="currentColor" stroke="none" />
+          <circle cx="50" cy="50" r="5" fill="currentColor" stroke="none" />
+          <rect x="24" y="24" width="16" height="16" rx="2" fill="currentColor" stroke="none" />
+          <path d="M14 19 V32 H24 M50 19 V32 H40 M32 24 V14 H45 M32 40 V50 H19" />
+        </svg>
+      );
+    case "Sensors":
+      return (
+        <svg viewBox="0 0 64 64" aria-hidden="true" className="h-4 w-4 shrink-0 fill-none stroke-current opacity-90" strokeWidth="5" strokeLinecap="round">
+          <circle cx="32" cy="44" r="7" fill="currentColor" stroke="none" />
+          <path d="M20 31 A17 17 0 0 1 44 31" />
+          <path d="M11 22 A30 30 0 0 1 53 22" />
+        </svg>
+      );
+    case "Microcontrollers":
+      return (
+        <svg viewBox="0 0 64 64" aria-hidden="true" className="h-4 w-4 shrink-0 fill-none stroke-current opacity-90" strokeWidth="4.5" strokeLinecap="round">
+          <rect x="18" y="18" width="28" height="28" rx="4" fill="currentColor" stroke="none" />
+          <path d="M24 7 V18 M32 7 V18 M40 7 V18 M24 46 V57 M32 46 V57 M40 46 V57 M7 24 H18 M7 32 H18 M7 40 H18 M46 24 H57 M46 32 H57 M46 40 H57" />
+        </svg>
+      );
+    case "Embedded Firmware":
+      return (
+        <svg viewBox="0 0 64 64" aria-hidden="true" className="h-4 w-4 shrink-0 fill-none stroke-current opacity-90" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="10" y="10" width="44" height="44" rx="7" />
+          <path d="M22 24 L30 32 L22 40 M34 40 H44" />
+        </svg>
+      );
+    case "SLAM":
+      return (
+        <svg viewBox="0 0 64 64" aria-hidden="true" className="h-4 w-4 shrink-0 fill-none stroke-current opacity-90" strokeWidth="4.5" strokeLinecap="round">
+          <circle cx="32" cy="32" r="22" />
+          <circle cx="32" cy="32" r="11" />
+          <line x1="32" y1="32" x2="48" y2="16" />
+        </svg>
+      );
+    case "Mechanical Design":
+      return (
+        <svg viewBox="0 0 64 64" aria-hidden="true" className="h-4 w-4 shrink-0 fill-none stroke-current opacity-90" strokeWidth="6" strokeLinecap="round">
+          <circle cx="32" cy="32" r="14" />
+          <path d="M32 6 V13 M32 51 V58 M6 32 H13 M51 32 H58 M13 13 L18 18 M46 46 L51 51 M51 13 L46 18 M18 46 L13 51" />
+        </svg>
+      );
+    case "Simulation":
+      return (
+        <svg viewBox="0 0 64 64" aria-hidden="true" className="h-4 w-4 shrink-0 fill-none stroke-current opacity-90" strokeWidth="5" strokeLinecap="round">
+          <path d="M8 40 Q20 12 32 32 T56 24" />
+          <path d="M8 50 H56" strokeWidth="4" />
+        </svg>
+      );
+    default:
+      return null;
+  }
+}
+
 function StackPill({
   item,
   inverted = false,
@@ -403,15 +491,21 @@ function StackPill({
 }) {
   const [imgFailed, setImgFailed] = useState(false);
   const iconColor = inverted ? "0a0a0b" : "ffffff";
+  const customSvg = !item.icon ? CustomStackSvg({ name: item.name }) : null;
 
   return (
     <div
+      data-cursor={item.name}
       className={
         inverted
-          ? "flex items-center gap-2.5 rounded-full bg-white px-4 py-2 text-neutral-950"
-          : "flex items-center gap-2.5 rounded-xl bg-[#101012] px-4 py-2.5 text-white"
+          ? "group/pill relative flex cursor-pointer items-center gap-2.5 overflow-hidden rounded-full bg-white px-4 py-2 text-neutral-950 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/lane:opacity-45 hover:!-translate-y-1 hover:!scale-[1.07] hover:!bg-[#0a0a0b] hover:!text-white hover:!opacity-100 hover:shadow-[0_10px_28px_rgba(255,255,255,0.14)]"
+          : "group/pill relative flex cursor-pointer items-center gap-2.5 overflow-hidden rounded-xl bg-[#101012] px-4 py-2.5 text-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/lane:opacity-45 hover:!-translate-y-1 hover:!scale-[1.07] hover:!bg-white hover:!text-neutral-950 hover:!opacity-100 hover:shadow-[0_10px_28px_rgba(255,255,255,0.18)]"
       }
     >
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-500 ease-out group-hover/pill:translate-x-[420%]"
+      />
       {item.icon && !imgFailed ? (
         <img
           src={`https://cdn.simpleicons.org/${item.icon}/${iconColor}`}
@@ -419,19 +513,23 @@ function StackPill({
           loading="lazy"
           aria-hidden="true"
           onError={() => setImgFailed(true)}
-          className="h-4 w-4 shrink-0 object-contain opacity-90"
+          className="relative z-10 h-4 w-4 shrink-0 object-contain opacity-90 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/pill:scale-125 group-hover/pill:-rotate-12 group-hover/pill:invert"
         />
+      ) : customSvg ? (
+        <span className="relative z-10 inline-flex shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/pill:scale-125 group-hover/pill:-rotate-12">
+          {customSvg}
+        </span>
       ) : (
         <span
           aria-hidden="true"
           className={
             inverted
-              ? "h-1.5 w-1.5 shrink-0 rounded-full bg-neutral-950/60"
-              : "h-1.5 w-1.5 shrink-0 rounded-full bg-white/50"
+              ? "relative z-10 h-1.5 w-1.5 shrink-0 rounded-full bg-neutral-950/60 transition-all duration-300 group-hover/pill:scale-150 group-hover/pill:bg-white"
+              : "relative z-10 h-1.5 w-1.5 shrink-0 rounded-full bg-white/50 transition-all duration-300 group-hover/pill:scale-150 group-hover/pill:bg-neutral-950"
           }
         />
       )}
-      <span className="font-display text-sm font-medium whitespace-nowrap">
+      <span className="relative z-10 font-display text-sm font-medium whitespace-nowrap transition-transform duration-300 group-hover/pill:translate-x-0.5">
         {item.name}
       </span>
     </div>
@@ -500,13 +598,14 @@ export function FlagshipAndArchiveSection() {
           aria-hidden="true"
           className="vignette-grid-light pointer-events-none absolute inset-0"
         />
+        <TopographicField variant="light" seed={29} density={10} />
 
         <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <Reveal>
             <div className="mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
-                <div className="font-mono text-xs uppercase tracking-[0.18em] text-neutral-500">
-                  Selected Index // 01 — 06
+                <div className="text-[12px] text-neutral-500">
+                  <ModularType variant="label" text="Selected Index // 01 - 06" />
                 </div>
                 <h2 className="mt-2 font-display text-4xl font-bold tracking-tight text-neutral-950 sm:text-6xl">
                   <FoldText
@@ -685,8 +784,8 @@ export function FlagshipAndArchiveSection() {
             {/* Top Split: Left Editorial Copy  |  Right Pure Floating Interactive ASCII Art */}
             <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
               <Reveal className="lg:col-span-6 flex flex-col items-start">
-                <div className="font-mono text-xs uppercase tracking-[0.18em] text-neutral-500">
-                  The spotlight of this year
+                <div className="text-[12px] text-neutral-500">
+                  <ModularType variant="label" text="The spotlight of this year" />
                 </div>
 
                 <h3 className="mt-3 font-display text-4xl font-bold tracking-tight text-neutral-950 sm:text-6xl">
@@ -824,13 +923,14 @@ export function FalschenLeadershipSection() {
         aria-hidden="true"
         className="vignette-grid-light pointer-events-none absolute inset-0"
       />
+      <TopographicField variant="light" seed={43} density={10} />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <Reveal>
           <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <div className="font-mono text-xs uppercase tracking-[0.18em] text-neutral-500">
-                What I Am Leading Right Now · Founder &amp; President
+              <div className="text-[12px] text-neutral-500">
+                <ModularType variant="label" text="What I Am Leading · Founder & President" />
               </div>
               <h2 className="mt-2 font-display text-4xl font-bold tracking-tight text-neutral-950 sm:text-6xl">
                 <FoldText
@@ -907,8 +1007,8 @@ export function FalschenLeadershipSection() {
               <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {/* 01 / Science Division */}
                 <div className="rounded-2xl bg-[#f5f5f3] p-5">
-                  <div className="font-mono text-xs text-neutral-400">
-                    01 / Science Division
+                  <div className="text-[11px] text-neutral-500">
+                    <ModularType variant="label" text="01 / Science Division" />
                   </div>
                   <div className="mt-1 font-display text-base font-bold text-neutral-950">
                     Chemistry, Nuclear &amp; Core Science
@@ -923,8 +1023,8 @@ export function FalschenLeadershipSection() {
 
                 {/* 02 / Engineering Division */}
                 <div className="rounded-2xl bg-[#f5f5f3] p-5">
-                  <div className="font-mono text-xs text-neutral-400">
-                    02 / Engineering Division
+                  <div className="text-[11px] text-neutral-500">
+                    <ModularType variant="label" text="02 / Engineering Division" />
                   </div>
                   <div className="mt-1 font-display text-base font-bold text-neutral-950">
                     Mechanical, Electrical, Robotics &amp; Computing
@@ -940,8 +1040,8 @@ export function FalschenLeadershipSection() {
                 <div className="rounded-2xl bg-[#f5f5f3] p-5 sm:col-span-2">
                   <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-12">
                     <div className="sm:col-span-8">
-                      <div className="font-mono text-xs text-neutral-400">
-                        03 / Research Division
+                      <div className="text-[11px] text-neutral-500">
+                        <ModularType variant="label" text="03 / Research Division" />
                       </div>
                       <div className="mt-1 font-display text-base font-bold text-neutral-950">
                         Research Training, Paper Writing &amp; Career Pathways
@@ -965,8 +1065,8 @@ export function FalschenLeadershipSection() {
 
                 {/* 04 / Competitive Division */}
                 <div className="rounded-2xl bg-[#f5f5f3] p-5 sm:col-span-2">
-                  <div className="font-mono text-xs text-neutral-400">
-                    04 / Competitive Division
+                  <div className="text-[11px] text-neutral-500">
+                    <ModularType variant="label" text="04 / Competitive Division" />
                   </div>
                   <div className="mt-1 font-display text-base font-bold text-neutral-950">
                     International Hackathons, Science Fairs &amp; Conferences
@@ -1003,14 +1103,15 @@ export function EngineeringLabSection() {
         aria-hidden="true"
         className="vignette-grid-dark pointer-events-none absolute inset-0"
       />
+      <TopographicField variant="dark" seed={59} density={8} />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="mb-16 sm:mb-24">
           <Reveal>
             <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
               <div>
-                <div className="font-mono text-xs text-neutral-500">
-                  Capabilities Matrix
+                <div className="text-[12px] text-neutral-400">
+                  <ModularType variant="label" text="Capabilities Matrix" />
                 </div>
                 <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
                   <FoldText
@@ -1033,9 +1134,9 @@ export function EngineeringLabSection() {
           <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2">
             <Reveal delay={0.08}>
               <div className="rounded-3xl bg-[#101012] p-6 sm:p-8">
-                <div className="mb-6 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-neutral-400">
-                  <span>01 // PHYSICAL &amp; DESIGN</span>
-                  <span>CAD · PCB · OPTICS</span>
+                <div className="mb-6 flex flex-wrap items-center justify-between gap-2 text-[11px] text-neutral-400">
+                  <ModularType variant="label" text="01 // Physical & Design" />
+                  <span className="font-mono text-xs">CAD · PCB · OPTICS</span>
                 </div>
                 <div className="divide-y divide-white/[0.06]">
                   {DESIGN_CAPABILITIES.map((cap, i) => (
@@ -1058,9 +1159,9 @@ export function EngineeringLabSection() {
 
             <Reveal delay={0.16}>
               <div className="rounded-3xl bg-[#101012] p-6 sm:p-8">
-                <div className="mb-6 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-neutral-400">
-                  <span>02 // PRODUCTION &amp; CODE</span>
-                  <span>FIRMWARE · AI · WEB</span>
+                <div className="mb-6 flex flex-wrap items-center justify-between gap-2 text-[11px] text-neutral-400">
+                  <ModularType variant="label" text="02 // Production & Code" />
+                  <span className="font-mono text-xs">FIRMWARE · AI · WEB</span>
                 </div>
                 <div className="divide-y divide-white/[0.06]">
                   {PRODUCTION_CAPABILITIES.map((cap, i) => (
@@ -1083,28 +1184,26 @@ export function EngineeringLabSection() {
           </div>
         </div>
 
-        {/* Complete Multi-Lane Tech Stack Showcase (NO hover-to-pause, NO extra labels, real monochrome online icons) */}
         <Reveal delay={0.08}>
           <div className="space-y-8">
-            <div className="font-mono text-xs uppercase tracking-[0.18em] text-neutral-500">
-              Full Stack // Languages · AI · Robotics · Mechanics · Visual
+            <div className="text-[12px] text-neutral-400">
+              <ModularType variant="label" text="Full Stack // Languages · AI · Robotics" />
             </div>
 
-            {/* Primary Software & Systems Lanes */}
-            <div className="relative space-y-2.5 overflow-hidden py-1">
-              <Marquee className="[--duration:46s] [--gap:0.75rem]">
+            <div className="relative space-y-2.5 overflow-hidden py-2">
+              <Marquee pauseOnHover className="group/lane [--duration:46s] [--gap:0.75rem]">
                 {CODE_AND_APP_STACK.map((item) => (
                   <StackPill key={item.name} item={item} />
                 ))}
               </Marquee>
 
-              <Marquee reverse className="[--duration:52s] [--gap:0.75rem]">
+              <Marquee reverse pauseOnHover className="group/lane [--duration:52s] [--gap:0.75rem]">
                 {AI_DATA_SYSTEMS_STACK.map((item) => (
                   <StackPill key={item.name} item={item} />
                 ))}
               </Marquee>
 
-              <Marquee className="[--duration:38s] [--gap:0.75rem]">
+              <Marquee pauseOnHover className="group/lane [--duration:38s] [--gap:0.75rem]">
                 {ROBOTICS_ELECTRONICS_STACK.map((item) => (
                   <StackPill key={item.name} item={item} />
                 ))}
@@ -1115,10 +1214,10 @@ export function EngineeringLabSection() {
             </div>
 
             <div className="relative overflow-hidden rounded-2xl bg-[#101012] py-4">
-              <div className="mb-2.5 px-4 font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-400 sm:px-6">
-                Mechanics · CAD · Graphics &amp; Visual Design
+              <div className="mb-2.5 px-4 text-[11px] text-neutral-400 sm:px-6">
+                <ModularType variant="label" text="Mechanics · CAD · Graphics & Visual" />
               </div>
-              <Marquee reverse className="[--duration:34s] [--gap:0.75rem]">
+              <Marquee reverse pauseOnHover className="group/lane [--duration:34s] [--gap:0.75rem]">
                 {MECHANICS_DESIGN_STACK.map((item) => (
                   <StackPill key={item.name} item={item} inverted />
                 ))}

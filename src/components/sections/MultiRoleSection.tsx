@@ -25,6 +25,8 @@ import { FZMonolithFigure } from "@/components/ui/fz-monolith-figure";
 import { CodebaseFigure, GearsFigure } from "@/components/ui/role-hairline-figures";
 import FoldText from "@/components/ui/FoldText";
 import { Reveal } from "@/components/ui/reveal";
+import { TopographicField } from "@/components/ui/topographic-field";
+import { ModularType } from "@/components/ui/modular-type";
 
 export interface AZRoleEntry {
   key: string;
@@ -261,13 +263,14 @@ export function MultiRoleSection() {
         aria-hidden="true"
         className="vignette-grid-dark pointer-events-none absolute inset-0"
       />
+      <TopographicField variant="dark" seed={71} density={7} />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <Reveal>
           <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
-              <div className="font-mono text-xs text-neutral-500">
-                A – Z Engineering Index
+              <div className="text-[12px] text-neutral-400">
+                <ModularType variant="label" text="A - Z Engineering Index" />
               </div>
               <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
                 <FoldText

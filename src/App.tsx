@@ -22,7 +22,9 @@ import {
 import { TooltipPreview } from "@/components/unlumen-ui/primitives/tooltip-preview";
 import { Highlighter } from "@/components/ui/highlighter";
 import { FloatingDock, type FloatingDockItem } from "@/components/ui/floating-dock";
-import FoldText from "@/components/ui/FoldText";
+import { ModularType } from "@/components/ui/modular-type";
+import { RebusBadge, RebusGlyph, RebusIndex } from "@/components/ui/rebus-text";
+import { TopographicField } from "@/components/ui/topographic-field";
 import { PageLoader, Reveal, usePrefersReducedMotionSync } from "@/components/ui/reveal";
 import {
   DennyHeroSection,
@@ -225,39 +227,51 @@ function PortfolioContent() {
               aria-hidden="true"
               className="vignette-grid-light pointer-events-none absolute inset-0"
             />
+            <TopographicField variant="light" seed={19} density={11} />
 
             <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
               <Reveal>
-                <div className="mb-8 font-mono text-xs uppercase tracking-[0.18em] text-neutral-500">
-                  About &amp; Methodology
+                <div className="mb-8 flex flex-wrap items-center justify-between gap-3 text-[12px] text-neutral-500">
+                  <ModularType variant="label" text="About & Methodology" />
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400">
+                    Hover or tap glyphs
+                  </span>
                 </div>
               </Reveal>
 
-              <div className="max-w-4xl">
-                <h2 className="font-display text-3xl font-bold leading-[1.15] tracking-tight text-neutral-950 sm:text-5xl">
-                  <FoldText
-                    text="Hardware, firmware, optics, and software built from first principles — never stitched together from templates."
-                    trigger="scroll"
-                    splitBy="word"
-                    stagger={0.03}
-                    hoverRefold
-                  />
+              <Reveal delay={0.04} className="max-w-4xl">
+                <h2 className="font-serif text-3xl font-normal leading-[1.22] tracking-[-0.02em] text-neutral-950 sm:text-5xl">
+                  <RebusBadge>Hardware,</RebusBadge> firmw
+                  <RebusGlyph char="a" kind="a-apex" />
+                  re, <RebusGlyph char="o" kind="o-ring" />
+                  ptics, and s
+                  <RebusGlyph char="o" kind="o-diamond" />
+                  ftware built fr
+                  <RebusGlyph char="o" kind="o-sun" />m first{" "}
+                  <RebusGlyph char="p" kind="p-half" />
+                  rinciples, never s
+                  <RebusGlyph char="t" kind="t-cross" />
+                  itched together from templates.
                 </h2>
-              </div>
+              </Reveal>
 
               <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12">
-                {/* Exact First-Person About Narrative */}
                 <Reveal
                   delay={0.08}
-                  className="lg:col-span-7 space-y-6 text-base leading-[1.85] text-neutral-700 sm:text-lg"
+                  className="lg:col-span-7 space-y-6 font-serif text-[17px] leading-[1.9] text-neutral-800 sm:text-[19px]"
                 >
                   <p>
-                    I&apos;m Faiyaz Bin Iqbal, a student from Dhaka who builds
-                    robots, hardware and software{" "}
+                    I&apos;m <RebusBadge>Faiyaz Bin Iqbal,</RebusBadge> a student
+                    from Dhaka wh
+                    <RebusGlyph char="o" kind="o-diamond" /> builds r
+                    <RebusGlyph char="o" kind="o-ring" />
+                    bots, hardware and software{" "}
                     <Highlighter action="highlight" color="#0a0a0b">
                       across the whole stack
                     </Highlighter>
-                    . I created{" "}
+                    <RebusIndex num="01" />. I cre
+                    <RebusGlyph char="a" kind="a-apex" />
+                    ted{" "}
                     <TooltipPreview
                       href="#lifesphere"
                       title="LifeSphere"
@@ -267,13 +281,18 @@ function PortfolioContent() {
                     >
                       LifeSphere
                     </TooltipPreview>
-                    , an AI-powered caregiving ecosystem made of a wearable, a
-                    ROS2 robot, emotion AI, a face-recognition security layer
-                    and home automation. I founded{" "}
+                    , an AI-
+                    <RebusGlyph char="p" kind="p-half" />
+                    owered caregiving ec
+                    <RebusGlyph char="o" kind="o-sun" />
+                    system made of a wearable, a ROS2 robot, emotion AI, a
+                    face-recognition security layer and home automation. I f
+                    <RebusGlyph char="o" kind="o-diamond" />
+                    unded{" "}
                     <TooltipPreview
                       href="#falschen"
                       title="FALSCHEN · RESOR"
-                      description="Research and Engineering Society of Rouf College — Science, Engineering, Research and Competitive divisions."
+                      description="Research and Engineering Society of Rouf College: Science, Engineering, Research and Competitive divisions."
                       image="/assets/falschen-full.png"
                       tag="SOCIETY"
                     >
@@ -284,7 +303,9 @@ function PortfolioContent() {
                   </p>
 
                   <p>
-                    I model mechanical parts in{" "}
+                    I m<RebusGlyph char="o" kind="o-ring" />
+                    del mechanical <RebusGlyph char="p" kind="p-half" />
+                    arts in{" "}
                     <TooltipPreview
                       href="https://www.onshape.com"
                       title="Onshape CAD"
@@ -294,8 +315,10 @@ function PortfolioContent() {
                     >
                       Onshape
                     </TooltipPreview>{" "}
-                    and FreeCAD, design circuits in KiCad, write ESP32 firmware,
-                    and build backends and interfaces with Python,{" "}
+                    and FreeCAD, des
+                    <RebusGlyph char="i" kind="i-stylus" />
+                    gn circuits in KiCad, write ESP32 firmware, and build
+                    backends and interfaces with Python,{" "}
                     <TooltipPreview
                       href="https://fastapi.tiangolo.com"
                       title="FastAPI"
@@ -315,20 +338,30 @@ function PortfolioContent() {
                     >
                       Next.js
                     </TooltipPreview>{" "}
-                    and React.
+                    and React
+                    <RebusIndex num="02" />.
                   </p>
 
                   <p>
-                    I design robotic parts from scratch, making{" "}
+                    I des
+                    <RebusGlyph char="i" kind="i-stylus" />
+                    gn robotic parts from scr
+                    <RebusGlyph char="a" kind="a-apex" />
+                    tch, making{" "}
                     <Highlighter action="underline" color="#0a0a0b">
                       innovative engineering decisions
                     </Highlighter>
-                    . For{" "}
+                    .{" "}
+                    <RebusGlyph char="→" kind="arrow" className="mx-1" /> For{" "}
                     <Highlighter action="circle" color="#0a0a0b">
                       TEKNOFEST 2027
                     </Highlighter>
                     , I am leading the whole team for the International UAV
-                    competition. I also mentor students in robotics and coding at{" "}
+                    competition. I also ment
+                    <RebusGlyph char="o" kind="o-diamond" />r students in robotics
+                    and c
+                    <RebusGlyph char="o" kind="o-ring" />
+                    ding at{" "}
                     <Highlighter action="underline" color="#0a0a0b">
                       MentorMind
                     </Highlighter>
@@ -336,7 +369,8 @@ function PortfolioContent() {
                     <Highlighter action="circle" color="#0a0a0b">
                       Software Arena Limited
                     </Highlighter>{" "}
-                    from 2023 to 2025.
+                    from 2023 to 2025
+                    <RebusIndex num="03" />.
                   </p>
                 </Reveal>
 
